@@ -301,13 +301,21 @@ namespace Practice_Linq___Task
         {
             //Query 11: Вивести 10 країн (без повторів) з сортуваннях від A до Z, в яких проводилися матчі у 2020 році.    
 
-            var selectedGames = games;
+            var selectedGames = games
+            .Where(g => g.Date.Year == 2020)
+            .OrderBy(g => g.Country)
+            .DistinctBy(g => g.Country)
+            .Take(10);
+
 
             // Результат
             Console.WriteLine("\n======================== QUERY 11 ========================");
 
             //foreach
-            
+            foreach(var g in selectedGames)
+            {
+                Console.WriteLine(g.Country);
+            }
         }
 
         // Запит 12
