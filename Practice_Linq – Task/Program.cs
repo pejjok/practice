@@ -282,8 +282,8 @@ namespace Practice_Linq___Task
                 && g.Date.Year == 2023
                 && g.Date.Month == 7
             )
-            .Skip(5)
-            .Take(5);
+            .Skip(4)
+            .Take(6);
 
 
             // Результат
@@ -400,14 +400,29 @@ namespace Practice_Linq___Task
             //Query 15: Вивести команди відсортовані за алфавітом, які за вечь час зіграли всього 1 гру.
             //Вихідні команди повині мати властивості: Team - назва команди, Count - кількість ігор.  
 
-            var selectedGames = games;
+            var homeCounts = games.CountBy(g => g.Home_team);
+            var awayCounts = games.CountBy(g => g.Away_team);
+
+            var selectedGames = homeCounts
+                .Concat(awayCounts)
+                .GroupBy(x => x.Key)
+                .Select(grp => new
+                {
+                    Team = grp.Key,
+                    Count = grp.Sum(x => x.Value)
+                })
+                .Where(t => t.Count == 1)
+                .OrderBy(t => t.Team);
 
 
             // Результат
             Console.WriteLine("\n======================== QUERY 15 ========================");
 
             //foreach
-            
+            foreach(var t in selectedGames)
+            {
+                Console.WriteLine($"{t.Team} - {t.Count}");
+            }
         }
 
     }
