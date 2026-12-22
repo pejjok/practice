@@ -118,7 +118,7 @@ namespace Practice_Linq___Task
 
             var selectedGames = games
             .Where( g =>
-                   (g.Away_team == "Germany" || g.Neutral)
+                   (g.Away_team == "Germany" || (g.Neutral && g.Home_team == "Germany"))
                 && g.Date.Year >= 2018 && g.Date.Year <= 2020
                 && g.Home_score > g.Away_score
             ); 
