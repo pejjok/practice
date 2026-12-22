@@ -324,12 +324,21 @@ namespace Practice_Linq___Task
             //Query 12: Вивести назви турнірів, кількість ігор яких з 2022 року більша за 200. Турніри відсортувати за кількістю ігор за спаданням.
             //Вихідні турніри повині мати властивості: Tournament - назва турніру, Count - кількість ігор.   
 
-            var selectedGames = games;
+            var selectedGames = games
+            .Where(g => g.Date.Year >= 2022)
+            .CountBy(g => g.Tournament)
+            .Where(g => g.Value > 200)
+            .Select(g => new {Tournament = g.Key, Count = g.Value})
+            .OrderByDescending(g => g.Count);
 
             // Результат
             Console.WriteLine("\n======================== QUERY 12 ========================");
 
             //foreach
+            foreach(var t in selectedGames)
+            {
+                Console.WriteLine($"{t.Tournament} - {t.Count}");
+            }
             
 
         }
